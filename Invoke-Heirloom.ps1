@@ -305,4 +305,4 @@ public class ParentSpoofHelper
 
 # Auto-run example when script is executed directly (optional)
 # Uncomment the next lines if you want it to run automatically with hardcoded values
-# Invoke-ParentSpoof -TrayPid 1300 -Command "cmd.exe"
+# Invoke-Heirloom -TrayPid 1300 -Command "cmd.exe"
