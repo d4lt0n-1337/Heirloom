@@ -1,77 +1,79 @@
 # Heirloom
 
-
 <p align="center">
-  <b>Windows Privilege Escalation Research Tool</b>
-  <br>
-  Abuse inherited process handles to explore privileged process creation.
+  <strong>Windows Privilege Escalation Research PoC</strong><br>
+  Process Handle Abuse &amp; Parent PID Spoofing
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/Language-PowerShell-5391FE?logo=powershell&logoColor=white" alt="PowerShell">
-  <img src="https://img.shields.io/badge/License-MIT-green?logo=opensourceinitiative&logoColor=white" alt="MIT License">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
 </p>
-
----
 
 ## Overview
 
-Heirloom is a lightweight PowerShell PoC that demonstrates Windows privilege escalation through inherited privileged process handles and parent process manipulation.
+Heirloom is a PowerShell research PoC that explores Windows process handle abuse and parent process spoofing.
 
-## How It Works
+It demonstrates how an accessible process handle may be duplicated and used with the `PROC_THREAD_ATTRIBUTE_PARENT_PROCESS` creation attribute.
+
+## Required Conditions
+
+For this technique to work, several conditions must be met:
+
+- **Suitable Handle:** The source process must contain a handle referencing a suitable Process object.
+- **Handle Availability:** The handle must be inherited or otherwise accessible within the source process.
+- **Duplication Access:** The caller must have sufficient access to the source process, including `PROCESS_DUP_HANDLE`.
+- **Required Handle Rights:** The duplicated handle must include the `PROCESS_CREATE_PROCESS` access right.
+- **Process Creation Constraints:** The referenced process and its security context must be suitable for use as the new process's parent, and Windows must permit the requested process creation.
+
+Meeting these conditions does not guarantee success. Windows security controls, access restrictions, and process-specific constraints may still prevent execution.
+
+## Execution Flow
 
 ```mermaid
 flowchart TD
-    A["SYSTEM Process"] -->|"Inheritable Handle"| B["Medium Integrity Child"]
-    B -->|"PROCESS_DUP_HANDLE"| C["Handle Enumeration"]
-    C --> D["DuplicateHandle"]
-    D --> E["Parent Process Attribute"]
-    E --> F["CreateProcess"]
-    F --> G["SYSTEM Context"]
-    
-    style A fill:#8b0000,color:#fff
-    style G fill:#166534,color:#fff
+    A["Select Source Process"] --> B["Enumerate Process Handles"]
+    B --> C["Identify Candidate Handle"]
+    C --> D["Open Source Process"]
+    D --> E["Duplicate Handle"]
+    E --> F["Configure Parent Process Attribute"]
+    F --> G["Attempt Process Creation"]
 ```
 
 ## Usage
 
+Load the script into the current PowerShell session:
+
 ```powershell
-# Load
-. .\Invoke-Heirloom.ps1
-
-# Interactive shell
-Invoke-Heirloom -SourcePid 1234
-
-# Execute a command
-Invoke-Heirloom -SourcePid 1234 -Command "cmd.exe"
+. .\Heirloom.ps1
 ```
 
-| Parameter   | Description                             |
-| ----------- | --------------------------------------- |
-| `SourcePid` | PID containing the inherited handle     |
-| `Command`   | Command to execute (default: `cmd.exe`) |
+```powershell
+Invoke-Heirloom -SourcePid <PID> -Command "cmd.exe"
+```
 
-## Requirements
+View the available command documentation:
 
-- Windows 10 / Windows Server 2016+
-- PowerShell 5.1+
-- An accessible inherited privileged process handle.
+```powershell
+Get-Help Invoke-ParentSpoof -Full
+```
 
-## Detection
+## Technical Notes
 
-Monitor suspicious cross-process handle duplication, unexpected parent process attributes, and unusual SYSTEM process creation chains.
+- Handle discovery currently relies on implementation-specific assumptions, including a fixed Object Type Index.
+- The PoC does not fully verify whether a discovered handle was inherited or independently available.
+- A candidate handle is not necessarily a valid or suitable parent process handle.
+- Behavior may vary across Windows versions and security configurations.
+
+This project is a research PoC, not a production-ready privilege escalation tool.
 
 ## Disclaimer
 
-For authorized security research, penetration testing, and Red Team engagements only.
+Developed by **D4LT0N** for educational purposes and authorized security research.
 
-Use only on systems for which you have explicit authorization and within the approved engagement scope.
-
-## Credits
-
-Inspired by Windows parent process manipulation research, including Didier Stevens' SelectMyParent.
+Use only on systems where you have explicit authorization.
 
 ## License
 
-[MIT License](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
