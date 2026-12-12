@@ -3,6 +3,7 @@
 <p align="center">
   <strong>Windows Privilege Escalation Research PoC</strong><br>
   Process Handle Abuse &amp; Parent PID Spoofing
+  <img src="https://raw.githubusercontent.com/d4lt0n-1337/Heirloom/refs/heads/main/9f8b7376-7f19-4d88-8849-602719d4cfa4.png" alt="cover">
 </p>
 
 <p align="center">
