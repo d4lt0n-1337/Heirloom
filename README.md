@@ -1,8 +1,6 @@
 # Heirloom
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/d4lt0n-1337/Heirloom/refs/heads/main/9f8b7376-7f19-4d88-8849-602719d4cfa4.png" alt="cover">
-
   <strong>Windows Privilege Escalation Research PoC</strong><br>
   Process Handle Abuse &amp; Parent PID Spoofing
 </p>
@@ -18,6 +16,8 @@
 Heirloom is a PowerShell research PoC that explores Windows process handle abuse and parent process spoofing.
 
 It demonstrates how an accessible process handle may be duplicated and used with the `PROC_THREAD_ATTRIBUTE_PARENT_PROCESS` creation attribute.
+
+<img src="https://raw.githubusercontent.com/d4lt0n-1337/Heirloom/refs/heads/main/9f8b7376-7f19-4d88-8849-602719d4cfa4.png" alt="cover">
 
 ## Required Conditions
 
