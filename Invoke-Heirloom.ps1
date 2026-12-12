@@ -57,7 +57,7 @@
     Licensed under the MIT License.
 #>
 
-function Invoke-ParentSpoof {
+function Invoke-Heirloom {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
