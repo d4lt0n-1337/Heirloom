@@ -56,7 +56,7 @@ Invoke-Heirloom -SourcePid <PID> -Command "cmd.exe"
 View the available command documentation:
 
 ```powershell
-Get-Help Invoke-ParentSpoof -Full
+Get-Help Invoke-Heirloom -Full
 ```
 
 ## Technical Notes
