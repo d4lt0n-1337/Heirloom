@@ -78,4 +78,4 @@ Use only on systems where you have explicit authorization.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [GPLv2 License](LICENSE).
